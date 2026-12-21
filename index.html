@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessibility Fix Desk turns pasted HTML into prioritized repairs, a realistic sprint plan, retest evidence, and exportable tickets.">
+  <title>Accessibility Fix Desk</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the fix desk</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Accessibility Fix Desk home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Accessibility Fix Desk</span>
+    </a>
+    <nav aria-label="Page">
+      <a href="#workspace">Analyze</a>
+      <a href="#sprint">Sprint</a>
+      <a href="#method">Method</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">For small teams with a real repair backlog</p>
+        <h1 id="hero-heading">Turn accessibility findings into a sprint you can finish.</h1>
+        <p class="lede">Paste HTML. Get deterministic evidence, plain fixes, effort estimates, a capacity aware plan, and a retest diff. The agent can drive the same controls, and another agentic website can call the public analysis read.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#workspace">Analyze a page</a>
+          <a class="button secondary" href="#assistant">Ask the assistant</a>
+        </div>
+        <ul class="proof-list" aria-label="Product properties">
+          <li>Runs in your browser</li>
+          <li>No account</li>
+          <li>Bring your own model key</li>
+          <li>Exportable tickets</li>
+        </ul>
+      </div>
+      <aside class="score-card" aria-labelledby="report-title">
+        <p class="card-label">Current report</p>
+        <h2 id="report-title">Sample bakery page</h2>
+        <div class="score-row">
+          <strong id="score-value">0</strong>
+          <span>static score<br>out of 100</span>
+        </div>
+        <div class="score-track" aria-hidden="true"><span id="score-bar"></span></div>
+        <p id="score-note">Loading the sample report.</p>
+        <dl class="metrics">
+          <div><dt>Findings</dt><dd id="finding-count">0</dd></div>
+          <div><dt>Critical</dt><dd id="critical-count">0</dd></div>
+          <div><dt>Repair time</dt><dd id="repair-time">0h 0m</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Open agentic website</p>
+        <h2 id="assistant-heading">Ask Accessibility Fix Desk</h2>
+        <p>Ask for the three repairs that matter most, a six hour sprint, or a retest explanation. The assistant calls this page's real analysis and planning functions.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      </div>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace" aria-labelledby="workspace-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Step 1 · Evidence</p>
+        <h2 id="workspace-heading">Analyze HTML without uploading it to our server</h2>
+        <p>The checker parses markup as data. It never runs pasted scripts. If you use the assistant, your messages and page data it reads go to the model provider you choose.</p>
+      </div>
+      <div class="workspace-grid">
+        <form class="panel input-panel" id="analyze-form">
+          <div class="field-row">
+            <div class="field grow">
+              <label for="page-name">Page name</label>
+              <input id="page-name" name="pageName" type="text" maxlength="120" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="html-file">HTML file</label>
+              <input id="html-file" name="htmlFile" type="file" accept=".html,.htm,text/html">
+            </div>
+          </div>
+          <div class="field">
+            <label for="html-input">HTML to analyze</label>
+            <textarea id="html-input" name="html" rows="18" spellcheck="false"></textarea>
+          </div>
+          <div class="button-row">
+            <button class="button primary" id="analyze-button" type="button">Analyze HTML</button>
+            <button class="button secondary" id="sample-broken" type="button">Load broken sample</button>
+            <button class="button secondary" id="sample-fixed" type="button">Compare improved sample</button>
+            <button class="button ghost" id="compare-button" type="button">Compare pasted retest</button>
+          </div>
+          <p id="page-message" class="page-message" role="status">Sample report ready.</p>
+          <div id="comparison-panel" class="comparison-panel" hidden>
+            <h3>Retest evidence</h3>
+            <p id="comparison-summary"></p>
+          </div>
+        </form>
+        <section class="panel findings-panel" aria-labelledby="findings-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="card-label">Prioritized evidence</p>
+              <h3 id="findings-heading">Findings and fixes</h3>
+            </div>
+            <div class="export-row" aria-label="Export report">
+              <button id="export-markdown" type="button">Markdown</button>
+              <button id="export-csv" type="button">CSV tickets</button>
+              <button id="export-json" type="button">JSON</button>
+            </div>
+          </div>
+          <div id="findings-list" class="findings-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="sprint" class="sprint-section" aria-labelledby="sprint-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Step 2 · Capacity</p>
+        <h2 id="sprint-heading">Plan the repairs that fit the week</h2>
+        <p>Findings are grouped by repair pattern. The planner balances user impact, severity, and effort instead of handing you an endless checklist.</p>
+      </div>
+      <div class="sprint-grid">
+        <form class="panel sprint-controls">
+          <div class="field">
+            <label for="capacity-hours">Available hours</label>
+            <input id="capacity-hours" type="number" min="0.5" max="40" step="0.5" value="6">
+          </div>
+          <div class="field">
+            <label for="focus-mode">Planning focus</label>
+            <select id="focus-mode">
+              <option value="balanced">Balanced impact and effort</option>
+              <option value="critical">Highest impact first</option>
+              <option value="quick">Quick wins first</option>
+            </select>
+          </div>
+          <button class="button primary" id="plan-button" type="button">Build sprint plan</button>
+          <div class="commit-box">
+            <div class="field">
+              <label for="owner-name">Sprint owner</label>
+              <input id="owner-name" type="text" maxlength="80" autocomplete="name" placeholder="ardi ketong">
+            </div>
+            <button class="button dark" id="commit-button" type="button">Commit this sprint</button>
+            <p>Committing locks a baseline record in this browser. The assistant must ask you before it commits.</p>
+          </div>
+          <div id="committed-panel" class="committed-panel" hidden>
+            <h3>Committed baseline</h3>
+            <p id="committed-summary"></p>
+          </div>
+        </form>
+        <section class="panel sprint-panel" aria-labelledby="sprint-list-heading">
+          <p class="card-label">Repair sequence</p>
+          <h3 id="sprint-list-heading">Your sprint</h3>
+          <p id="sprint-summary"></p>
+          <ol id="sprint-list" class="sprint-list"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Honest limits</p>
+        <h2 id="method-heading">Static evidence first. Human testing still matters.</h2>
+      </div>
+      <div class="method-grid">
+        <article>
+          <h3>What code checks</h3>
+          <p>Language, title, zoom, landmarks, headings, names, labels, references, keyboard traps in markup, media, tables, inline contrast, focus removal, and target size.</p>
+        </article>
+        <article>
+          <h3>What people verify</h3>
+          <p>Rendered contrast, focus visibility, keyboard journeys, zoom and reflow, screen reader announcements, error recovery, and whether alt text actually helps.</p>
+        </article>
+        <article>
+          <h3>What agents add</h3>
+          <p>They read the grounded report, explain tradeoffs, rebuild the plan for a new capacity, compare retests, and commit only after your confirmation.</p>
+        </article>
+      </div>
+      <p class="limit-note">A clean static report is not legal certification and does not prove WCAG conformance.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Accessibility Fix Desk by ardi ketong. Built for the Open Agentic Web Challenge.</p>
+    <p><a href="agent-manifest.json">Agent manifest</a> · <a href="accessibility_fix_desk.network.json">Agent network</a> · <a href="README.md">Project notes</a></p>
+  </footer>
+</body>
+</html>

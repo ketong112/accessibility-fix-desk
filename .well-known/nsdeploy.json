@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "accessibility_fix_desk",
+        "fix_desk_assistant"
+      ],
+      "front_man": "fix_desk_assistant",
+      "network": "accessibility_fix_desk",
+      "url": "accessibility_fix_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
